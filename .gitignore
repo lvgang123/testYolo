@@ -1,0 +1,69 @@
+# 构建产物与 CMake 生成文件
+build/
+cmake-build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+*.dir/
+
+# 本工程输出目录（CMake RUNTIME_OUTPUT_* 指向此处）
+bin/
+[Bb]in/
+
+# 第三方预编译库（本地解压 ONNX Runtime 等，体积大且可复下载）
+third_party/
+
+# 编译中间与链接产物
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.pch
+*.iobj
+*.ipdb
+*.tlog
+*.recipe
+*.lastbuildstate
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+[Rr]eleases/
+*.vcxproj.filters
+
+# Qt / qmake 用户本地配置
+*.pro.user
+*.pro.user.*
+*.qmake.stash
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*_autogen/
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.sln.docstates
+
+# 常见 IDE 与系统杂项
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# 常见推理权重（若日后放入仓库根目录，避免误传大文件）
+*.onnx
+*.engine
+*.pt
+*.pth

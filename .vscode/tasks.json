@@ -1,0 +1,74 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cmake-configure",
+            "type": "shell",
+            "command": "D:\\soft\\CMake\\bin\\cmake.exe",
+            "args": [
+                "-S",
+                ".",
+                "-B",
+                "build/cmake",
+                "-G",
+                "Visual Studio 17 2022",
+                "-A",
+                "x64"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "cmake-build-release",
+            "type": "shell",
+            "command": "D:\\soft\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "build/cmake",
+                "--config",
+                "Release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "cmake-configure",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "cmake-build-debug",
+            "type": "shell",
+            "command": "D:\\soft\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "build/cmake",
+                "--config",
+                "Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "cmake-configure",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "run-qt_test-release",
+            "type": "shell",
+            "command": "${workspaceFolder}\\bin\\Release\\qt_test.exe",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    // 终端运行时同样补齐 Qt / OpenCV470 / ONNX Runtime DLL 搜索路径，避免和调试配置表现不一致。
+                    "PATH": "D:\\soft\\Qt\\Qt5.12.12\\5.12.12\\msvc2017_64\\bin;D:\\Qt_pro\\Work\\tool\\VisionPro\\VisionPro2\\build\\Bin\\x64\\Release;${workspaceFolder}\\third_party\\onnxruntime-gpu\\onnxruntime-win-x64-gpu-1.23.2\\lib;${env:PATH}"
+                }
+            },
+            "dependsOn": "cmake-build-release",
+            "problemMatcher": []
+        }
+    ]
+}
